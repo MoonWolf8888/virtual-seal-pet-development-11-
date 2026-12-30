@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0; /* VS Code panels add side padding by default */
+  background: #070417;
+}
+
+.pixel-font {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+}
+
+/* a soft halo so the cube stands out against the galaxy */
+.room {
+  background: radial-gradient(ellipse 60% 42% at 50% 45%, rgba(40, 80, 190, 0.2), transparent 70%);
+}
+
+/* A warm star among many: the subtle way into the admin panel. */
+.secret-star {
+  position: absolute;
+  z-index: 10;
+  top: max(0.6rem, 7vh);
+  right: 5%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  cursor: default;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.secret-star svg {
+  opacity: 0.72;
+  filter: drop-shadow(0 0 2px rgba(255, 226, 166, 0.45));
+  animation: star-shimmer 5.5s ease-in-out infinite;
+}
+
+/* The same slow shimmer as the other stars, rather than a special blink. */
+@keyframes star-shimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+    scale: 0.85;
+  }
+  50% {
+    opacity: 0.9;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secret-star svg {
+    animation: none;
+  }
+}
+
+/*
+ * The tank's size comes from --tw / --th (tank pixels, set from the game).
+ * --px is how big one tank pixel is on screen: as big as the window allows, up to 3px.
+ * The acrylic frame is measured in --u (1% of the screen height), so wide tanks keep a slim frame.
+ */
+.display {
+  --tw: 128;
+  --th: 128;
+  --avail-w: calc(100vw - 32px);
+  --avail-h: max(200px, calc(100dvh - 500px));
+  --px: min(3px, calc(var(--avail-w) / (var(--tw) + var(--th) * 0.15)), calc(var(--avail-h) / (var(--th) * 1.14)));
+  --sw: calc(var(--tw) * var(--px));
+  --sh: calc(var(--th) * var(--px));
+  --u: calc(var(--sh) / 100);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- acrylic cube ---------- */
+.cube {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--sw) + 13.6 * var(--u));
+  height: calc(var(--sh) + 15.9 * var(--u));
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(190, 215, 235, 0.16), rgba(160, 190, 215, 0.08) 85%, rgba(200, 235, 235, 0.3));
+  box-shadow:
+    inset 0 0 0 1px rgba(235, 250, 255, 0.45),
+    inset 0 0 18px rgba(200, 230, 255, 0.18),
+    0 18px 30px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.6s;
+  will-change: transform;
+}
+
+/* a soft glow while the tank is changing size */
+.display.growing .cube {
+  box-shadow:
+    inset 0 0 0 1px rgba(235, 250, 255, 0.7),
+    inset 0 0 24px rgba(160, 235, 255, 0.35),
+    0 0 36px rgba(90, 210, 255, 0.45),
+    0 18px 30px rgba(0, 0, 0, 0.45);
+}
+
+.screen {
+  position: absolute;
+  left: calc(7.4 * var(--u));
+  top: calc(4.6 * var(--u));
+  width: var(--sw);
+  height: var(--sh);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #222b56 0%, #182046 60%, #111737 100%);
+  box-shadow:
+    0 0 0 1px rgba(170, 200, 255, 0.18),
+    inset 0 0 30px rgba(0, 0, 10, 0.55);
+  transition: filter 0.8s;
+}
+
+.screen-night {
+  filter: brightness(0.62) saturate(1.15);
+}
+
+.pixels {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  filter: drop-shadow(0 0 3px rgba(50, 180, 255, 0.75)) drop-shadow(0 0 10px rgba(30, 120, 255, 0.35));
+}
+
+.pixel-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(5, 8, 30, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 8, 30, 0.22) 1px, transparent 1px);
+  background-size: calc(100% / var(--tw)) calc(100% / var(--th));
+}
+
+.cube-edge {
+  position: absolute;
+  top: calc(1.2 * var(--u));
+  bottom: calc(1.2 * var(--u));
+  pointer-events: none;
+}
+
+.cube-edge-left {
+  left: calc(0.9 * var(--u));
+  width: calc(5.2 * var(--u));
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 244, 220, 0.75) 35%, rgba(200, 215, 230, 0.18));
+}
+
+.cube-edge-right {
+  right: calc(0.9 * var(--u));
+  width: calc(4.3 * var(--u));
+  background: linear-gradient(90deg, rgba(120, 150, 180, 0.15), rgba(225, 240, 255, 0.55) 60%, rgba(120, 140, 160, 0.2));
+}
+
+.cube-base {
+  position: absolute;
+  left: calc(6.25 * var(--u));
+  right: calc(5.2 * var(--u));
+  bottom: calc(1.2 * var(--u));
+  height: calc(7.2 * var(--u));
+  background: linear-gradient(180deg, rgba(20, 30, 45, 0.55), rgba(210, 245, 240, 0.35) 45%, rgba(130, 170, 170, 0.3));
+  border-top: 1px solid rgba(220, 250, 255, 0.5);
+}
+
+.scratches {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: rgba(220, 235, 255, 0.4);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(118deg, transparent 20%, rgba(255, 255, 255, 0.06) 32%, transparent 44%, transparent 72%, rgba(255, 255, 255, 0.035) 80%, transparent 86%);
+}
+
+/* ---------- pale stand ---------- */
+.stand {
+  width: min(100vw, calc(var(--sw) + 47.6 * var(--u)));
+  height: calc(9.7 * var(--u));
+  margin-top: -4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #d3ecea 0%, #c0dfde 40%, #8fb0b0 46%, #a9cbca 58%, #6d8d8d 100%);
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.5),
+    0 -6px 26px rgba(130, 220, 230, 0.08);
+}
+
+/* painted homes: no neon glow, and a stand to match */
+.display-painted .pixels {
+  filter: none;
+}
+
+.display-painted .pixel-grid {
+  opacity: 0.35;
+}
+
+.display-painted .stand {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--stand), white 30%) 0%,
+    var(--stand) 40%,
+    color-mix(in srgb, var(--stand), #1d1626 30%) 46%,
+    color-mix(in srgb, var(--stand), #1d1626 12%) 58%,
+    color-mix(in srgb, var(--stand), #1d1626 42%) 100%
+  );
+}
+
+/* the screen the seal roams on (day-30 perk) */
+.roam-canvas {
+  image-rendering: pixelated;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgba(50, 180, 255, 0.75)) drop-shadow(0 0 10px rgba(30, 120, 255, 0.35));
+}
+
+/* ---------- admin ---------- */
+@media (max-width: 1023px) {
+  /* shrink the tank so it stays visible above the bottom sheet */
+  .room-admin .display {
+    --avail-w: 82vw;
+    --avail-h: max(150px, calc(50dvh - 175px));
+  }
+}
+
+@media (min-width: 1024px) {
+  /* leave room for the side panel */
+  .room-admin .display {
+    --avail-w: calc(100vw - 376px - 48px);
+  }
+}
+
+.shake {
+  animation: shake 0.35s;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    translate: -8px;
+  }
+  40%,
+  80% {
+    translate: 8px;
+  }
+}
+
+/* ---------- pet chat bubbles ---------- */
+.speech {
+  position: fixed;
+  z-index: 35; /* over roaming pets, under the admin panel and dialogs */
+  width: max-content;
+  max-width: min(220px, 70vw);
+  translate: -50% calc(-100% - 8px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.speech-bubble {
+  position: relative;
+  border: 2px solid #8fd8ee;
+  border-radius: 14px;
+  background: #fffaf3;
+  padding: 7px 11px;
+  color: #3a2f55;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(5, 8, 30, 0.35);
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: var(--tail, 50%);
+  width: 9px;
+  height: 9px;
+  translate: -50%;
+  rotate: 45deg;
+  border-right: 2px solid #8fd8ee;
+  border-bottom: 2px solid #8fd8ee;
+  background: #fffaf3;
+}
+
+.speech-on {
+  visibility: visible;
+}
+
+.speech-on .speech-bubble {
+  animation:
+    speech-pop 0.35s cubic-bezier(0.2, 1.8, 0.5, 1),
+    speech-bob 2.4s ease-in-out 0.35s infinite;
+}
+
+@keyframes speech-pop {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+@keyframes speech-bob {
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speech-on .speech-bubble {
+    animation: none;
+  }
+}
+
+/* ---------- Electron full-desktop companion overlay (Desktop Goose style) ---------- */
+html.overlay-mode,
+html.overlay-mode body,
+html.overlay-mode #root {
+  background: transparent !important;
+  margin: 0;
+  overflow: hidden;
+}
+
+.desktop-overlay-root {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  pointer-events: none; /* the Roam canvas opts back in only over a pet */
+}
+
+.desktop-overlay-root .roam-canvas {
+  pointer-events: none;
+}

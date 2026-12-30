@@ -1,0 +1,37 @@
+appId: com.mochi.sealcube
+productName: Seal Cube
+copyright: Copyright © 2026 Seal Cube
+directories:
+  output: release
+  buildResources: public
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+extraResources:
+  - from: public/icons
+    to: icons
+win:
+  icon: public/icons/icon-512.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Seal Cube
+portable:
+  artifactName: SealCube-Portable-${version}.exe
+mac:
+  target:
+    - dmg
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Game

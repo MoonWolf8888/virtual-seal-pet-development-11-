@@ -1,0 +1,34 @@
+{
+  "name": "seal-cube-pet",
+  "displayName": "Seal Cube: Virtual Pet",
+  "description": "A pixel-art pet seal in a glass cube. Daily streaks earn levels, a scarf, a crown and bubble power.",
+  "version": "1.1.0",
+  "publisher": "mochi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://example.invalid/seal-cube-pet"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "icon": "icon.png",
+  "activationEvents": ["onStartupFinished"],
+  "main": "extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "sealCube.open", "title": "Open Companion", "category": "Seal Cube" },
+      { "command": "sealCube.feed", "title": "Feed a fish", "category": "Seal Cube" },
+      { "command": "sealCube.play", "title": "Play ball", "category": "Seal Cube" },
+      { "command": "sealCube.lights", "title": "Toggle lights", "category": "Seal Cube" },
+      { "command": "sealCube.toggleAquarium", "title": "Toggle Aquarium Visibility", "category": "Seal Cube" }
+    ]
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && npx --yes @vscode/vsce package --skip-license --no-dependencies",
+    "check": "node --check extension.js"
+  },
+  "keywords": ["pet", "virtual pet", "pixel art", "streak", "levels"],
+  "categories": ["Other"]
+}

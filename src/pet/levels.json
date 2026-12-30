@@ -1,0 +1,12 @@
+{
+  "levels": [
+    { "level": 1, "days": 0, "title": "Newcomer", "benefit": "A fresh splash of joy" },
+    { "level": 2, "days": 2, "title": "Steady Swimmer", "ability": "bigMeals", "benefit": "Fish restore +50% belly" },
+    { "level": 3, "days": 4, "title": "Foodie", "ability": "slowHunger", "benefit": "Gets hungry more slowly (+36 belly on level-up)" },
+    { "level": 4, "days": 6, "title": "Charmer", "ability": "charmer", "benefit": "Petting gives +2 joy" },
+    { "level": 5, "days": 8, "title": "Scarf Wearer", "ability": "scarf", "benefit": "Wears a scuba scarf" },
+    { "level": 6, "days": 11, "title": "Bubble Vendor", "ability": "bubbles", "benefit": "Bubbles appear twice as often" },
+    { "level": 7, "days": 15, "title": "Crowned", "ability": "crown", "benefit": "Wears a little crown" },
+    { "level": 8, "days": 22, "title": "Seal Legend", "ability": "legend", "benefit": "Petting and bopping give double joy" }
+  ]
+}

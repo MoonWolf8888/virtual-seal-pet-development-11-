@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241a5e"/>
+      <stop offset="0.55" stop-color="#1b2a6b"/>
+      <stop offset="1" stop-color="#0e6f9e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#7fe9ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7fe9ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <g fill="#fff" opacity="0.9">
+    <circle cx="74" cy="96" r="4"/><circle cx="128" cy="58" r="2.6"/><circle cx="438" cy="84" r="3.4"/>
+    <circle cx="402" cy="150" r="2.4"/><circle cx="60" cy="210" r="2.6"/><circle cx="462" cy="226" r="3.2"/>
+    <circle cx="104" cy="420" r="3"/><circle cx="420" cy="430" r="2.6"/><circle cx="250" cy="60" r="2.4"/>
+  </g>
+  <!-- bubble cube -->
+  <rect x="118" y="150" width="276" height="240" rx="26" fill="#0e2148" opacity="0.92"/>
+  <rect x="118" y="150" width="276" height="240" rx="26" fill="none" stroke="#9fe8ff" stroke-width="8" opacity="0.85"/>
+  <rect x="132" y="164" width="248" height="26" rx="13" fill="#3fd2ff" opacity="0.35"/>
+  <!-- seal body -->
+  <g>
+    <ellipse cx="256" cy="300" rx="92" ry="52" fill="#eaf6ff"/>
+    <ellipse cx="232" cy="322" rx="58" ry="26" fill="#ffffff"/>
+    <path d="M168 292 q-46 -6 -58 26 q34 12 62 -8 z" fill="#d7ecfb"/>
+    <path d="M330 296 q40 2 52 30 q-32 12 -56 -10 z" fill="#d7ecfb"/>
+    <circle cx="316" cy="262" r="52" fill="#f4fbff"/>
+    <ellipse cx="344" cy="276" rx="24" ry="19" fill="#e7f3fc"/>
+    <circle cx="300" cy="252" r="9.5" fill="#101a3a"/>
+    <circle cx="303.4" cy="248.6" r="3" fill="#ffffff"/>
+    <circle cx="330" cy="252" r="9.5" fill="#101a3a"/>
+    <circle cx="333.4" cy="248.6" r="3" fill="#ffffff"/>
+    <ellipse cx="356" cy="272" rx="6" ry="4.6" fill="#101a3a"/>
+    <path d="M344 284 q8 8 18 2" stroke="#5a7aa8" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="288" cy="276" r="7" fill="#ffb3cf" opacity="0.75"/>
+    <!-- crown -->
+    <path d="M292 214 l10 14 14 -20 14 20 10 -14 -4 26 h-40 z" fill="#ffd23f" stroke="#b9821a" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <!-- bubbles -->
+  <circle cx="160" cy="210" r="12" fill="none" stroke="#bff2ff" stroke-width="5" opacity="0.9"/>
+  <circle cx="372" cy="196" r="8" fill="none" stroke="#bff2ff" stroke-width="4" opacity="0.8"/>
+  <circle cx="384" cy="340" r="10" fill="none" stroke="#bff2ff" stroke-width="4" opacity="0.7"/>
+</svg>
